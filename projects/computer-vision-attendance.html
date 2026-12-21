@@ -47,7 +47,7 @@
     <main class="case">
         <nav class="case__crumb" aria-label="Breadcrumb"><a href="../#projects">Hamza Aziz / Projects</a></nav>
         <h1>Computer vision attendance with a PTZ camera</h1>
-        <p class="case__meta">Global InfoVentures Pvt. Ltd. &middot; Assistant AI Engineer &middot; classroom attendance from a single pan-tilt-zoom camera</p>
+        <p class="case__meta">Global InfoVentures Pvt. Ltd. &middot; Assistant Engineer - AI &middot; classroom attendance from a single pan-tilt-zoom camera</p>
         <dl class="case__stats">
             <div class="case__stat"><dt>1</dt><dd>PTZ camera per classroom instead of a wall of fixed cameras</dd></div>
             <div class="case__stat"><dt>23</dt><dd>presets per sweep in the original deployment</dd></div>
@@ -72,7 +72,7 @@
         <p class="case__point"><strong>Top-1 matching with a distance threshold and no margin check.</strong> Cheap and fast. But with no comparison against the second-best match, two similar-looking faces produce a confident wrong answer rather than an abstention. A margin test is the first accuracy change I would make.</p>
         <p class="case__point"><strong>Acknowledge before persist.</strong> The ingestion endpoint returns success before the database write completes, which keeps the capture loop from blocking. A failed write is logged and never retried, so a record can be acknowledged and still not exist. For attendance this is the wrong default &mdash; an outbox with retries is the fix, and it is the first reliability change I would make.</p>
         <p class="case__point"><strong>Unbounded queues.</strong> No backpressure logic to write, and no limit on memory growth if consumers fall behind producers. Fine while throughput holds; a slow failure when it does not.</p>
-        <p class="case__point"><strong>Liveness detection built but gated off.</strong> A separate face-liveness service exists and is deployed, and the system currently runs with it disabled. Without it, a photograph held to a camera is a live question rather than a solved one.</p>
+        <p class="case__point"><strong>Liveness detection built but gated off.</strong> A separate face-liveness service was built and deployed, and the system ran with it disabled during my time on the project. Turning it on is the next hardening step.</p>
         <h2>What is not measured</h2>
         <p>No recognition accuracy, latency or throughput figures were produced for this system. The sweep cycle time is calculable from the configured waits, but that is arithmetic over configuration, not a measurement of a running deployment.</p>
         <p>The instrumentation worth adding, in order: the recognition-versus-headcount discrepancy per lecture, which is already the system's own health signal; end-to-end lag from capture to ERP push; and queue depth, which is the leading indicator for the unbounded-queue problem above.</p>

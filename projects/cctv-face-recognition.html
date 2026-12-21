@@ -47,7 +47,7 @@
     <main class="case">
         <nav class="case__crumb" aria-label="Breadcrumb"><a href="../#projects">Hamza Aziz / Projects</a></nav>
         <h1>Face recognition attendance across 20+ camera streams</h1>
-        <p class="case__meta">Global InfoVentures Pvt. Ltd. &middot; Assistant AI Engineer &middot; multi-stream campus attendance</p>
+        <p class="case__meta">Global InfoVentures Pvt. Ltd. &middot; Assistant Engineer - AI &middot; multi-stream campus attendance</p>
         <dl class="case__stats">
             <div class="case__stat"><dt>3,000+</dt><dd>students in a month-long trial at the college gates, near-zero false matches</dd></div>
             <div class="case__stat"><dt>20+</dt><dd>live RTSP camera streams, sole developer</dd></div>
@@ -77,7 +77,7 @@
         <p class="case__point"><strong>Acknowledge before persist.</strong> The ingestion endpoint returns success once the write is scheduled, not once it has committed. It keeps the recognition path from blocking on the database. It also means a record can be acknowledged and then quietly not exist, because a failed write is logged rather than retried. The same pattern appears in the PTZ system and it is wrong in both; an outbox with retries is the fix.</p>
         <p class="case__point"><strong>Kafka topics recreated on every start, with seconds of retention.</strong> This makes startup idempotent and keeps the broker tiny. It also means the feedback stream has no history at all, so a display that reconnects has missed whatever it missed. Acceptable for a live display, and it should never be used for anything that needs to be reconstructed.</p>
         <p class="case__point"><strong>A lock that busy-waits.</strong> Recognition threads coordinate through a lock that polls rather than blocks. At low traffic it burns CPU doing nothing. It is invisible at load and wasteful at night, which is exactly backwards.</p>
-        <p class="case__point"><strong>Liveness deployed but switched off.</strong> A face-liveness service is deployed alongside the stack and is currently disabled. Until it is on, a photograph held up to a gate camera is an open question rather than a closed one &mdash; and for a system that controls an attendance record, that is the gap that matters most.</p>
+        <p class="case__point"><strong>Liveness built, left switched off.</strong> A face-liveness service was built and deployed alongside the stack but was not switched on during my time on the project. For a system that controls an attendance record, turning it on is the next hardening step.</p>
         <h2>Results</h2>
         <p>In a month-long trial at the college entry and exit gates, with 3,000+ students passing 20+ live streams (the main gate sees about 2,000 people a day), the system first recognised about 85% of them, and the nightly gallery update lifted that to 99%. False matches were near zero. These are manual measurements, not an automated evaluation in the repository.</p>
         <p>Throughput and latency were not instrumented in that deployment: batch size, replica count and queue depth describe what the system was told to do, not what it achieved. The instrumentation worth adding, in priority order: queue depth and drop rate, which say whether the backpressure decision above costs anything real; end-to-end lag from frame capture to ERP acknowledgement; and the distribution of cosine distances at both thresholds, the only way to tell whether the strict and loose settings are still where they belong.</p>
