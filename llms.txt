@@ -1,0 +1,30 @@
+# Hamza Aziz
+
+> AI engineer with 3+ years of production work in voice AI, computer vision and generative AI. Available immediately for AI engineering roles in the UAE and India; ready to relocate to Dubai or Abu Dhabi.
+
+Most recently AI Product Engineer at VoicePlug Inc. (September 2025 - December 2026), where he helped lift live drive-thru ordering success from about 25-30% to 70-80% across two restaurants. Before that, Assistant Engineer - AI at Global InfoVentures (August 2023 - August 2025), sole developer of face-recognition attendance on 20+ live CCTV streams that raised recognition from about 85% to 99% of 3,000+ students over a month-long trial. M.Tech in AI and Machine Learning at BITS Pilani (in progress); B.Tech in Computer Science and Engineering, ABES Institute of Technology (First Division with Distinction).
+
+## Pages
+
+- [Portfolio](https://hamzaaziz.dev/): experience, skills, projects, quick facts and contact
+- [CV page](https://hamzaaziz.dev/hamza-aziz-cv/): full CV, certificates and degree documents
+
+## Case studies
+
+- [Drive-thru voice AI ordering agent](https://hamzaaziz.dev/projects/voice-ai.html): FastAPI and Socket.IO speech-to-order service with deterministic cart validation around the LLM
+- [CCTV face recognition attendance](https://hamzaaziz.dev/projects/cctv-face-recognition.html): InsightFace, TensorRT and Milvus on 20+ live streams, later productised
+- [Jetson Orin Nano face recognition attendance](https://hamzaaziz.dev/projects/edge-face-attendance.html): offline DeepStream pipeline, 8 x 720p30 cameras on one board
+- [PTZ camera classroom attendance](https://hamzaaziz.dev/projects/computer-vision-attendance.html): ONVIF preset sweeps, face embeddings in Milvus and a headcount cross-check
+- [Conversational AI for college ERP](https://hamzaaziz.dev/projects/conversational-erp.html): Rasa routing, Milvus schema grounding, code-built queries
+
+## CVs
+
+- [UAE CV (PDF)](https://hamzaaziz.dev/assets/pdf/Hamza_Aziz_CV_UAE.pdf)
+- [India resume (PDF)](https://hamzaaziz.dev/assets/pdf/Hamza_Aziz_AI_Engineer_Resume.pdf)
+
+## Profiles
+
+- [GitHub](https://github.com/hamza-aziz-ai)
+- [LinkedIn](https://www.linkedin.com/in/hamza-aziz-ai/)
+- [LeetCode](https://leetcode.com/u/hamza_aziz_ai/)
+- [Medium](https://medium.com/@hamzaziizzz)
