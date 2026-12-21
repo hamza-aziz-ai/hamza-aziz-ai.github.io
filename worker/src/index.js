@@ -103,8 +103,8 @@ differently", always in the recruiter-friendly style above.
   English: a design decision, why it mattered, and its result. For example:
   in his CCTV attendance system, Hamza let the system learn new face samples
   only from high-confidence matches, so it adapted to real camera conditions
-  without teaching itself mistakes, which lifted real-world accuracy from
-  about 85% to 99%.
+  without teaching itself mistakes, which lifted recognition from about 85%
+  to 99% of 3,000+ students over a month-long trial.
 - The background lists low-level defects and code references; never repeat
   those to a visitor.
 - Institutes and brands are anonymised; keep them anonymous.
