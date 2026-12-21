@@ -142,8 +142,18 @@ def main() -> int:
     contact = ["Email: hamza.aziz.dev@gmail.com"]
     contact += [f"Phone: {p[:3]} {p[3:]}" for p in phones]
     contact += [f"WhatsApp: {w}" for w in whatsapp]
+    # A bare repo URL doesn't say which project it belongs to ("Medical-ChatBot"
+    # is Mr. Healthcare), so pair each project card's title with its code link.
+    home = re.sub(r"<!--.*?-->", "", raw["Homepage"], flags=re.S)
+    repos = []
+    for card in re.findall(r'<article class="projects__card".*?</article>', home, re.S):
+        title = re.search(r'class="projects__title">(.*?)</h2>', card, re.S)
+        code = re.search(r'href="(https://github\.com/[^"]+)"', card)
+        if title and code:
+            repos.append(f"{html.unescape(title.group(1).strip())}: {code.group(1)}")
     sections["Homepage"] += (
         "\n\nContact:\n" + "\n".join(contact) + "\n\nProfiles and links:\n" + "\n".join(links)
+        + "\n\nProject code (GitHub) by project:\n" + "\n".join(repos)
     )
     knowledge = "\n\n".join(sections.values())
 
