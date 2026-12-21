@@ -8,7 +8,7 @@
 set -eu
 rm -rf _site
 mkdir _site
-cp -R index.html 404.html chat.html matrimony.html robots.txt sitemap.xml CNAME \
+cp -R index.html 404.html chat.html matrimony.html robots.txt llms.txt sitemap.xml CNAME \
       assets 404-assets projects hamza-aziz-resume matrimony for-khyati-vp096 for-khyati-team-vp096 _site/
 rm -rf _site/404-assets/scss
 

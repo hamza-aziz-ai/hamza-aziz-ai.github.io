@@ -2911,3 +2911,44 @@ body.dark-theme .activity {
         justify-content: center;
     }
 }
+
+/*=============== QUICK FACTS (D-032) ===============*/
+/* Short, direct answers in question form, for visitors and answer engines. */
+.facts__container {
+    gap: 1.25rem;
+}
+
+.facts__item {
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background-color: var(--container-color);
+    transition: background-color 0.4s;
+}
+
+.facts__question {
+    font-size: var(--normal-font-size);
+    margin-bottom: 0.75rem;
+}
+
+.facts__answer {
+    font-size: var(--small-font-size);
+    color: var(--text-color);
+}
+
+.facts__answer a {
+    color: var(--first-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+@media screen and (min-width: 768px) {
+    .facts__container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (min-width: 1150px) {
+    .facts__container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
