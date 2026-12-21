@@ -49,9 +49,9 @@
         <h1>Face recognition attendance across 20+ camera streams</h1>
         <p class="case__meta">Global InfoVentures Pvt. Ltd. &middot; Assistant AI Engineer &middot; multi-stream campus attendance</p>
         <dl class="case__stats">
-            <div class="case__stat"><dt>&gt;99.99%</dt><dd>accuracy against the attendance register, controlled UAT</dd></div>
+            <div class="case__stat"><dt>3,000+</dt><dd>students in a month-long trial at the college gates, near-zero false matches</dd></div>
             <div class="case__stat"><dt>20+</dt><dd>live RTSP camera streams, sole developer</dd></div>
-            <div class="case__stat"><dt>85&rarr;99%</dt><dd>real-world accuracy after the nightly gallery update</dd></div>
+            <div class="case__stat"><dt>85&rarr;99%</dt><dd>of students recognised after the nightly gallery update</dd></div>
             <div class="case__stat"><dt>16 &times; 1080p30</dt><dd>streams on a 6 GB laptop GPU, DeepStream tier (lab)</dd></div>
         </dl>
         <ul class="case__stack" aria-label="Technologies"><li>InsightFace-REST</li><li>SCRFD</li><li>ArcFace</li><li>TensorRT</li><li>Milvus</li><li>PostgreSQL</li><li>Kafka</li><li>DeepStream</li><li>Docker</li></ul>
@@ -79,7 +79,7 @@
         <p class="case__point"><strong>A lock that busy-waits.</strong> Recognition threads coordinate through a lock that polls rather than blocks. At low traffic it burns CPU doing nothing. It is invisible at load and wasteful at night, which is exactly backwards.</p>
         <p class="case__point"><strong>Liveness deployed but switched off.</strong> A face-liveness service is deployed alongside the stack and is currently disabled. Until it is on, a photograph held up to a gate camera is an open question rather than a closed one &mdash; and for a system that controls an attendance record, that is the gap that matters most.</p>
         <h2>Results</h2>
-        <p>Measured by hand against the attendance register in controlled UAT, recognition reached more than 99.99% accuracy across 20+ live streams at a gate that sees about 2,000 people a day, and the nightly gallery update lifted real-world accuracy from 85% to 99%. These are manual measurements, not an automated evaluation in the repository.</p>
+        <p>In a month-long trial at the college entry and exit gates, with 3,000+ students passing 20+ live streams (the main gate sees about 2,000 people a day), the system first recognised about 85% of them, and the nightly gallery update lifted that to 99%. False matches were near zero. These are manual measurements, not an automated evaluation in the repository.</p>
         <p>Throughput and latency were not instrumented in that deployment: batch size, replica count and queue depth describe what the system was told to do, not what it achieved. The instrumentation worth adding, in priority order: queue depth and drop rate, which say whether the backpressure decision above costs anything real; end-to-end lag from frame capture to ERP acknowledgement; and the distribution of cosine distances at both thresholds, the only way to tell whether the strict and loose settings are still where they belong.</p>
         <h2>Productising it</h2>
         <p>The original system assumed one site: fixed names, fixed ports, one database role. As sole developer I turned it into one codebase that deploys per client, on a dedicated host, a shared central host or Jetson edge nodes, with a standard tier and a DeepStream tier. Between 30 October and 16 November 2026 that meant 76 releases. The numbers in this section are lab measurements on a 6 GB laptop GPU and a Jetson Orin Nano, not figures from a client site.</p>
