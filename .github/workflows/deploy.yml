@@ -10,6 +10,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily, so the homepage's GitHub and LeetCode activity cards stay current
+  # (D-031). The scheduled run only redeploys: no Search Console resubmit and
+  # no chat knowledge rebuild, since no page changed.
+  schedule:
+    - cron: "17 1 * * *"
 
 permissions:
   contents: read
@@ -45,6 +50,11 @@ jobs:
       - name: Stage the public files
         run: sh .github/scripts/stage_site.sh
 
+      - name: Fetch GitHub and LeetCode activity (built copy only, D-031)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python .github/scripts/fetch_stats.py
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
@@ -56,6 +66,7 @@ jobs:
 
   search-console:
     needs: deploy
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -98,6 +109,7 @@ jobs:
   # merge job, which used to race the deploy and read the old site.
   chat-knowledge:
     needs: deploy
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
