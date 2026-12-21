@@ -503,3 +503,36 @@ if (projectsTrack) {
         startAuto()
     }
 }
+
+/*=============== CODING ACTIVITY (D-031) ===============*/
+// deploy.yml writes assets/data/stats.json into the published copy; without it
+// (local preview, or both sources down) the section stays hidden.
+{
+    const box = document.getElementById('activity')
+    if (box) fetch('assets/data/stats.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+            if (!d) return
+            let shown = false
+            for (const key of ['github', 'leetcode']) {
+                const s = d[key]
+                const card = document.getElementById('activity-' + key)
+                if (!s || !card) continue
+                card.querySelectorAll('[data-k]').forEach(b => {
+                    b.textContent = Number(s[b.dataset.k]).toLocaleString('en-US')
+                })
+                card.hidden = false
+                shown = true
+            }
+            if (d.github) {
+                box.querySelector('.activity__grid').innerHTML =
+                    '<i class="activity__pad"></i>'.repeat(Number(d.github.start) || 0) +
+                    d.github.days.map(l => `<i class="l${Number(l) || 0}"></i>`).join('')
+            }
+            if (!shown) return
+            box.hidden = false
+            const scroll = box.querySelector('.activity__scroll')
+            scroll.scrollLeft = scroll.scrollWidth
+        })
+        .catch(() => {})
+}
