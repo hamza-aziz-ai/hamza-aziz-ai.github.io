@@ -54,11 +54,6 @@
           "jobTitle": "AI Engineer",
           "url": "https://hamzaaziz.dev/",
           "image": "https://hamzaaziz.dev/hamza-aziz-cv/assets/img/profile-social-cropped-optimized.webp",
-          "worksFor": {
-            "@type": "Organization",
-            "name": "VoicePlug Inc.",
-            "url": "https://voiceplug.ai/"
-          },
           "knowsAbout": [
             "Voice AI",
             "Computer Vision",
@@ -206,13 +201,13 @@
 
                 <div class="home__info">
                     <p class="home__description">
-                        <b>AI Product Engineer</b> at <i><a href="https://voiceplug.ai/" target="_blank"
-                                class="home__description-link">VoicePlug Inc.</a></i>, building production AI that is safe to run on real customers: voice agents, LLM systems and GPU computer vision.
+                        <b>AI Engineer</b> building production AI that is safe to run on real customers: voice agents, LLM systems and GPU computer vision. Most recently <b>AI Product Engineer</b> at <i><a href="https://voiceplug.ai/" target="_blank"
+                                class="home__description-link">VoicePlug Inc.</a></i>
                     </p>
-                    <p class="home__opportunities">Helped lift live drive-thru ordering success to <strong>60%+</strong> &middot; face recognition on
-                        <strong>20+</strong> live CCTV streams at <strong>&gt;99.99%</strong> in controlled UAT &middot; an open-source MCP server on <strong>npm</strong>.</p>
+                    <p class="home__opportunities">Helped lift live drive-thru ordering success to <strong>70&ndash;80%</strong> &middot; face recognition on
+                        <strong>20+</strong> live CCTV streams that recognised <strong>99%</strong> of 3,000+ students &middot; an open-source MCP server on <strong>npm</strong>.</p>
                     <p class="home__opportunities">Open to AI engineering roles in the <strong>UAE</strong>
-                        and <strong>India</strong>; ready to relocate to Dubai or Abu Dhabi.</p>
+                        and <strong>India</strong>; available immediately and ready to relocate to Dubai or Abu Dhabi.</p>
 
                     <!-- Shown by assets/js/chat.js once the chat is available. -->
                     <p class="home__ask" data-chat-cta hidden>Questions about my work?
@@ -625,8 +620,8 @@
                                 AI Product Engineer
                             </h3>
                             <span class="qualification__institute">VoicePlug Inc.</span>
-                            <span class="qualification__period">September 2025 - Present</span>
-                            <span class="qualification__result">Helped lift live ordering success from ~25&ndash;30% to 60%+ across 2 live restaurants</span>
+                            <span class="qualification__period">September 2025 - December 2026</span>
+                            <span class="qualification__result">Helped lift live ordering success from ~25&ndash;30% to 70&ndash;80% across 2 live restaurants</span>
                         </div>
 
                         <div>
@@ -635,7 +630,7 @@
                             </h3>
                             <span class="qualification__institute">Global InfoVentures Pvt. Ltd.</span>
                             <span class="qualification__period">August 2023 - August 2025</span>
-                            <span class="qualification__result">Sole developer of face-recognition attendance on 20+ live CCTV streams, &gt;99.99% in controlled UAT</span>
+                            <span class="qualification__result">Sole developer of face-recognition attendance on 20+ live CCTV streams, 99% of 3,000+ students recognised</span>
                         </div>
 
                         <div>
@@ -683,7 +678,7 @@
                         <h2 class="projects__title">DriveThru Voice Ordering Modernization</h2>
 
                         <p class="projects__description">
-                            Helped lift live ordering success from ~25&ndash;30% to <b>60%+</b> across 2 live restaurants. A real-time
+                            Helped lift live ordering success (completed orders per engaged car) from ~25&ndash;30% to <b>70&ndash;80%</b> across 2 live restaurants. A real-time
                             voice agent that takes drive-thru orders and files them into 4 POS systems: <b>FastAPI + Socket.IO</b>,
                             <b>Gemini 2.5 Flash</b> on Vertex AI with per-store context caching, and <b>Redis</b> cart state. The model
                             handles language; deterministic code owns pricing, required choices and the final cart check, validated
@@ -707,11 +702,11 @@
                         <h2 class="projects__title">CCTV Face Recognition Attendance &mdash; Multi-Stream</h2>
 
                         <p class="projects__description">
-                            Attendance at a 20-camera main gate (~2,000 people a day) from <b>20+</b> live <b>RTSP</b> streams, at
-                            <b>&gt;99.99%</b> accuracy against the attendance register in controlled UAT; sole developer. 32-frame
+                            Attendance at a 20-camera main gate (~2,000 people a day) from <b>20+</b> live <b>RTSP</b> streams, with
+                            near-zero false matches; sole developer. 32-frame
                             batches went to <b>InsightFace-REST</b> (<b>SCRFD</b> + w600k_r50) on <b>TensorRT</b> replicas across A100 MIG
-                            slices, with cosine search in <b>Milvus</b>; a nightly gallery update lifted real-world accuracy from 85% to
-                            99%. Since productised: automated releases with self-rolling-back deploys, multi-tenant stacks, compiled
+                            slices, with cosine search in <b>Milvus</b>; a nightly gallery update lifted recognition from 85% to
+                            99% of 3,000+ students over a month-long trial. Since productised: automated releases with self-rolling-back deploys, multi-tenant stacks, compiled
                             images, an Android enrolment app (<b>Kotlin</b>, CameraX), <b>Kafka</b>-fed live displays, and a
                             <b>DeepStream</b> tier tested at 16 &times; 1080p30 streams on a 6 GB laptop GPU.
                         </p>
@@ -802,7 +797,7 @@
                         <h2 class="projects__title">Codex&ndash;Claude Council &mdash; Two AIs, One Answer</h2>
 
                         <p class="projects__description">
-                            Published on <b>npm</b> and listed in the MCP Registry, awesome-mcp-servers and Smithery: a plugin and
+                            Published on <b>npm</b> and listed in the MCP Registry and awesome-mcp-servers: a plugin and
                             <b>MCP server</b> that puts one question to both <b>ChatGPT</b> (Codex CLI) and <b>Claude</b> (Claude Code),
                             lets them reply to each other until they agree, and returns one checked answer. On a 24-question
                             benchmark of deliberately tricky programs it scored <b>24/24</b>, matching the best single model while
