@@ -1496,6 +1496,25 @@ body.dark-theme {
         top: 2rem;
     }
 
+    /* Two columns: line up each education entry with the job beside it.
+       Title + 4 entries = 5 rows; raise the span if a column grows past 4. */
+    .qualification__content {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 5;
+        row-gap: 2rem;
+    }
+
+    .qualification__info {
+        display: contents;
+    }
+
+    /* The row gap already spaces the title from the first entry. */
+    .qualification__content .qualification__title {
+        align-self: start;
+        margin-bottom: 1rem;
+    }
+
     .qualification__line {
         position: absolute;
         right: -0.5rem;
