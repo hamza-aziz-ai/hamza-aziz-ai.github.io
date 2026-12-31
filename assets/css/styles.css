@@ -8,6 +8,8 @@
     /*========== Colors ==========*/
     /*Color mode HSL(hue, saturation, lightness)*/
     --first-color: hsl(14, 98%, 50%);
+    /* Orange for small text: --first-color is 2.4:1 on the light greys, below WCAG AA 4.5:1 */
+    --first-color-text: hsl(14, 98%, 34%);
     --black-color: hsl(0, 0%, 0%);
     --black-color-light: hsl(0, 0%, 40%);
     --white-color: hsl(0, 0%, 95%);
@@ -131,6 +133,7 @@ img {
 .dark-theme-preload body,
 body.dark-theme {
     --first-color: hsl(14, 80%, 50%);
+    --first-color-text: hsl(14, 80%, 54%);
     --black-color: hsl(0, 0%, 18%);
     --black-color-light: hsl(0, 0%, 30%);
     --title-color: hsl(0, 0%, 95%);
@@ -571,7 +574,7 @@ body.dark-theme {
     padding: 0;
     border: none;
     background: none;
-    color: var(--first-color);
+    color: var(--first-color-text);
     font: inherit;
     font-weight: var(--font-semi-bold);
     cursor: pointer;
@@ -2758,9 +2761,10 @@ body.dark-theme .chat__panel {
     --gh2: #40c463;
     --gh3: #30a14e;
     --gh4: #216e39;
-    --lc-easy: hsl(173, 100%, 28%);
-    --lc-medium: hsl(38, 100%, 36%);
-    --lc-hard: hsl(348, 85%, 45%);
+    /* Darkened to reach 4.5:1 on the light tile background */
+    --lc-easy: hsl(173, 100%, 20%);
+    --lc-medium: hsl(38, 100%, 25%);
+    --lc-hard: hsl(348, 85%, 38%);
 }
 
 .dark-theme-preload body .activity,
@@ -2936,7 +2940,7 @@ body.dark-theme .activity {
 }
 
 .facts__answer a {
-    color: var(--first-color);
+    color: var(--first-color-text);
     text-decoration: underline;
     text-underline-offset: 2px;
 }
